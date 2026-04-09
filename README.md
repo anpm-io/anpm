@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>The package manager for AI agents.</strong><br>
-  Install, publish, and deploy agents across Claude Code, Cursor, Codex, Gemini CLI, and more — in one command.
+  One line to install. One command to publish across 8+ AI tools.
 </p>
 
 <p align="center">
@@ -18,88 +18,92 @@
 
 <br>
 
+## Install and use an agent
+
 ```bash
-npm install -g anpm-io
-anpm install @author/agent-name
+npm i -g anpm-io
+anpm install @acme/code-reviewer
 ```
 
 ```
-  ✓ customer-support installed  v1.0.0  by @acme
-    scope: global | files: 8, symlinks: 3
+  ✓ code-reviewer installed  v1.2.0  by @acme
+    scope: global | files: 5, symlinks: 2
 
     Included commands:
-      /support   — Handle customer inquiries
-      /escalate  — Escalate complex issues
+      /review    — Review code changes
+      /suggest   — Suggest improvements
 
-  💡 Usage: /support
+  💡 Usage: /review
 ```
 
-<br>
-
-## The Problem
-
-AI agents are the new building blocks of software — but there's no standard way to share them.
-
-Skills, rules, and agent configs are scattered across repos, gists, and blog posts. Every team reinvents the wheel. There's no `npm install` for agents.
-
-**anpm fixes this.** One registry. One install command. Works everywhere.
-
-## Features
-
-**Cross-platform agent packages** — One `anpm.yaml` spec works across 8+ AI coding tools. Write once, install anywhere.
-
-**One-command install** — `anpm install @team/agent` pulls skills, rules, slash commands, and configs. No manual copy-paste.
-
-**Registry & discovery** — Search and browse agents at [anpm.io](https://anpm.io). Install counts, version history, org scoping.
-
-**Cloud deployment** — `anpm deploy --to anthropic` ships your agent to Anthropic Managed Agents. Serverless, always-on.
-
-**Version locking** — Pin agent versions per-project in `anpm.yaml`, like `package.json` for agents.
-
-**AI-native CLI** — Every command supports `--json` output. Agents can search, install, and manage other agents programmatically.
-
-## Quick Start
-
-### Use an agent
+That's it. The agent works in Claude Code, Cursor, Codex, Gemini CLI, and 4 more tools — no extra config.
 
 ```bash
-# No global install needed
-npx anpm-io install @author/agent-name
-
-# Or install globally
-npm i -g anpm-io
-anpm install @author/agent-name
-```
-
-### Install from anywhere
-
-```bash
-# From the registry
-anpm install @acme/customer-support
-
-# From GitHub
+# Install from GitHub — any repo with .claude/ or anpm.yaml
 anpm install github:user/repo
 
-# From a local directory
+# Install from a local directory
 anpm install ./my-agent
 
-# Public agents — no login required
-anpm install @tools/data-pipeline
+# Already have .claude files? Manage them with anpm
+anpm adopt ./my-project/.claude
+
+# Run agents in an isolated environment
+anpm run claude --with @acme/code-reviewer
+
+# Auto-check for updates
+anpm update
+  ↑ @acme/code-reviewer 1.2.0 → 1.3.0
 ```
 
-### Build and publish an agent
+## Publish and reach users
 
 ```bash
-anpm create my-agent        # scaffold a new agent project
-anpm publish                 # publish to the registry
-anpm publish --patch         # bump version and publish
+anpm create my-agent
+anpm publish
 ```
+
+```
+  ✓ Published @you/my-agent v1.0.0
+  ✓ Available on: Claude Code, Cursor, Codex, Gemini CLI +4
+```
+
+One publish. Users on any supported tool can install it immediately.
+
+```bash
+# Push an update
+anpm publish --patch
+  ✓ v1.0.0 → v1.0.1
+
+# Check installs and versions
+anpm info @you/my-agent
+  @you/my-agent  v1.0.1  by @you
+  installs: 1,234
+
+  Recent versions:
+    v1.0.1 (04/10) — Fix edge case handling
+    v1.0.0 (04/01)
+
+# DAU, WAU, version coverage → web dashboard
+#   https://anpm.io/dashboard
+```
+
+## Why anpm
+
+AI agents are scattered across repos, gists, and blog posts. There's no standard way to install, share, or track them.
+
+| Without anpm | With anpm |
+|---|---|
+| Clone repo, copy files, configure manually | `anpm install @author/agent` |
+| Works on one tool only | Works across 8+ AI tools |
+| No idea who uses your agent | Install counts, version tracking, dashboard |
+| Sharing = "copy this folder" | Sharing = `anpm install @you/agent` |
+| Updates = re-download and overwrite | `anpm update` |
+| Existing .claude files are unmanaged | `anpm adopt` brings them under control |
 
 ## Supported Platforms
 
-### Local AI Coding Tools
-
-| Harness | Skills | Rules | Commands | Agents |
+| AI Tool | Skills | Rules | Commands | Agents |
 |---|---|---|---|---|
 | **Claude Code** | ✅ | ✅ | ✅ | ✅ |
 | **Cursor** | ✅ | ✅ | ✅ | ✅ |
@@ -109,14 +113,6 @@ anpm publish --patch         # bump version and publish
 | **Cline** | ✅ | ✅ | ✅ | ✅ |
 | **RooCode** | ✅ | ✅ | ✅ | ✅ |
 | **OpenCode** | ✅ | ✅ | ✅ | ✅ |
-
-### Cloud Deployment
-
-| Provider | Status |
-|---|---|
-| **Anthropic Managed Agents** | Available |
-| OpenAI | Planned |
-| Google | Planned |
 
 ## How It Works
 
@@ -131,41 +127,13 @@ anpm publish --patch         # bump version and publish
               ┌──────────────┼──────────────┐
               │              │              │
         ╭─────┴─────╮ ╭─────┴─────╮ ╭──────┴──────╮
-        │   Local   │ │   Local   │ │    Cloud    │
-        │  Harness  │ │  Harness  │ │   Deploy    │
-        │           │ │           │ │             │
-        │ Claude,   │ │ Cursor,   │ │  Anthropic  │
-        │ Codex,    │ │ Windsurf, │ │  Managed    │
-        │ Gemini    │ │ Cline ... │ │  Agents     │
+        │  Claude   │ │  Cursor   │ │   Codex,    │
+        │  Code     │ │  Windsurf │ │   Gemini,   │
+        │           │ │  Cline    │ │   Roo ...   │
         ╰───────────╯ ╰───────────╯ ╰─────────────╯
 ```
 
-One agent spec. Local or cloud. anpm handles the wiring.
-
-## Cloud Deployment
-
-Deploy your agent to Anthropic Managed Agents for always-on, serverless execution:
-
-```bash
-anpm deploy --to anthropic
-```
-
-```yaml
-# anpm.yaml
-name: customer-support
-slug: customer-support
-version: 1.0.0
-
-agent:
-  system: "You are a customer support agent..."
-  tools:
-    - computer
-    - text_editor
-cloud:
-  anthropic:
-    model: claude-sonnet-4-6
-    networking: unrestricted
-```
+One spec. Every tool. anpm handles the wiring.
 
 ## Environment Lockfile
 
@@ -177,51 +145,34 @@ anpm install                            # install all from lockfile
 anpm run claude                         # launch with only declared agents
 ```
 
-## AI-Native
-
-anpm is built for AI agents as first-class consumers — structured output, scriptable commands, and MCP server mode:
-
-```bash
-# Search programmatically
-anpm search "customer support" --json | jq '.results[].slug'
-
-# Install with structured response
-anpm install @acme/support-bot --json
-# → {"status":"ok","slug":"@acme/support-bot","version":"1.0.0",...}
-
-# Run as MCP server
-anpm mcp
-```
-
 ## All Commands
 
 | Command | Description |
 |---|---|
 | `anpm install [slug]` | Install an agent (registry, GitHub, or local) |
-| `anpm search <query>` | Search the agent marketplace |
-| `anpm publish` | Publish your agent to the registry |
-| `anpm deploy` | Deploy to Anthropic Managed Agents |
+| `anpm publish` | Publish to the registry |
 | `anpm create <name>` | Scaffold a new agent project |
+| `anpm search <query>` | Search the marketplace |
+| `anpm update <slug>` | Update to latest version |
+| `anpm info <slug>` | View agent details and install count |
+| `anpm status` | Show environment and installed agents |
+| `anpm adopt <path>` | Bring existing .claude files under anpm |
 | `anpm list` | List installed agents |
-| `anpm update <slug>` | Update an agent to latest version |
-| `anpm status` | Show environment and agent status |
-| `anpm run <harness>` | Launch harness with isolated agent env |
-| `anpm info <slug>` | View agent details and metadata |
+| `anpm run <tool>` | Launch with isolated agent environment |
 | `anpm diff <slug>` | Compare local vs registry version |
 | `anpm link` | Link local agent for development |
-| `anpm config` | Manage CLI configuration |
+| `anpm deploy` | Deploy to cloud providers |
 
 All commands support `--json` for structured output.
 
 ## Open Source
 
-The CLI and agent spec are fully open source under the MIT license. No vendor lock-in.
+MIT licensed. No vendor lock-in.
 
 The hosted registry at [anpm.io](https://anpm.io) provides:
 - Agent marketplace and discovery
 - Private agents for organizations
-- Install and usage analytics
-- Cloud deployment management
+- Install and usage analytics dashboard
 
 ## Links
 
