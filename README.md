@@ -11,7 +11,7 @@
 
 ---
 
-Install, publish, and manage agent packages across every AI coding harness — Claude Code, Cursor, Codex, Gemini CLI, Windsurf, and more.
+Install, publish, and deploy AI agent packages. Works locally with Claude Code, Cursor, Codex, and 5+ other harnesses — or deploy to the cloud with Anthropic Managed Agents.
 
 ```bash
 npm install -g anpm-io
@@ -19,16 +19,16 @@ anpm install @author/agent-name
 ```
 
 ```
-  ✓ code-review installed  v2.1.0  by @gstack
-    path: ~/.anpm/agents/gstack/code-review
+  ✓ customer-support installed  v1.0.0  by @acme
+    path: ~/.anpm/agents/acme/customer-support
     scope: global
-    files: 12, symlinks: 5
+    files: 8, symlinks: 3
 
     Included commands:
-      /review — Review code changes
-      /security-check — Run security audit
+      /support — Handle customer inquiries
+      /escalate — Escalate complex issues
 
-  💡 Usage: /review
+  💡 Usage: /support
 ```
 
 ---
@@ -39,10 +39,10 @@ AI agents are scattered across repos, gists, and docs with no standard way to di
 
 | Problem | anpm |
 |---|---|
-| Agents locked to one tool | Works on Claude Code, Cursor, Codex, Gemini CLI, Windsurf, Cline, RooCode |
+| Agents locked to one platform | Works across 8+ local harnesses and cloud deployment |
 | No distribution | `anpm install` — one command, done |
 | No visibility | Built-in install counts, DAU, WAU tracking |
-| No cloud deployment | `anpm deploy` to Anthropic Managed Agents |
+| No cloud option | `anpm deploy` to Anthropic Managed Agents |
 
 ---
 
@@ -59,13 +59,13 @@ npm i -g anpm-io
 anpm install @author/agent-name
 ```
 
-The agent is deployed to your harness immediately — skills, rules, commands, all wired up.
+The agent is ready immediately — skills, rules, commands, all wired up.
 
 ### Install from anywhere
 
 ```bash
 # From the registry
-anpm install @gstack/code-review
+anpm install @acme/customer-support
 
 # From GitHub
 anpm install github:user/repo
@@ -74,7 +74,7 @@ anpm install github:user/repo
 anpm install ./my-agent
 
 # Public agents — no login required
-anpm install @tools/formatter
+anpm install @tools/data-pipeline
 ```
 
 ---
@@ -91,31 +91,31 @@ anpm publish --patch         # bump version and publish
 
 ### Deploy to the cloud
 
+Deploy your agent to Anthropic Managed Agents for always-on, serverless execution — no local harness needed.
+
 ```bash
-anpm deploy --to anthropic   # deploy to Anthropic Managed Agents
+anpm deploy --to anthropic
 ```
 
-### Package format (anpm.yaml)
-
 ```yaml
-name: code-review
-slug: code-review
-description: Automated code review with security checks
-version: 2.1.0
-visibility: public
-type: hybrid
+# anpm.yaml — cloud deployment config
+name: customer-support
+slug: customer-support
+description: AI-powered customer support agent
+version: 1.0.0
 
-# Cloud deployment config
 agent:
-  system: "You are a code reviewer..."
+  system: "You are a customer support agent..."
   tools:
-    - Bash
-    - Read
-    - Grep
+    - computer
+    - text_editor
 cloud:
   anthropic:
     model: claude-sonnet-4-6
+    networking: unrestricted
 ```
+
+Managed Agents can handle any task — customer support, research, data analysis, content generation, workflow automation, and more.
 
 ---
 
@@ -149,18 +149,19 @@ All commands support `--json` for structured output, making anpm fully scriptabl
                   │    (anpm.io)        │
                   ╰──────────┬──────────╯
                              │
-                  ╭──────────┴──────────╮
-                  │   anpm.yaml spec    │
-                  │  (universal format) │
-                  ╰──┬──────┬──────┬────╯
-                     │      │      │
-               ┌─────┴─┐ ┌─┴────┐ ┌┴──────┐
-               │Claude │ │Cursor│ │Codex  │  + Gemini, Windsurf,
-               │ Code  │ │      │ │       │    Cline, RooCode
-               └───────┘ └──────┘ └───────┘
+              ┌──────────────┼──────────────┐
+              │              │              │
+        ╭─────┴─────╮ ╭─────┴─────╮ ╭──────┴──────╮
+        │   Local   │ │   Local   │ │    Cloud    │
+        │  Harness  │ │  Harness  │ │   Deploy    │
+        │           │ │           │ │  (Managed   │
+        │ Claude,   │ │ Cursor,   │ │   Agents)   │
+        │ Codex,    │ │ Windsurf, │ │             │
+        │ Gemini    │ │ Cline ... │ │  Anthropic  │
+        ╰───────────╯ ╰───────────╯ ╰─────────────╯
 ```
 
-One spec. Every harness. anpm resolves the right format automatically.
+One spec. Local or cloud. anpm handles the rest.
 
 ---
 
@@ -182,11 +183,11 @@ anpm is built for AI agents as first-class consumers. Structured JSON output, sc
 
 ```bash
 # AI agent searching for tools
-anpm search "database migration" --json | jq '.results[].slug'
+anpm search "customer support" --json | jq '.results[].slug'
 
 # AI agent installing what it needs
-anpm install @tools/db-migrate --json
-# → {"status":"ok","slug":"@tools/db-migrate","version":"1.0.0",...}
+anpm install @acme/support-bot --json
+# → {"status":"ok","slug":"@acme/support-bot","version":"1.0.0",...}
 
 # MCP server mode
 anpm mcp
@@ -194,7 +195,9 @@ anpm mcp
 
 ---
 
-## Supported Harnesses
+## Supported Platforms
+
+### Local Harnesses
 
 | Harness | Skills | Rules | Commands | Agents |
 |---|---|---|---|---|
@@ -206,6 +209,14 @@ anpm mcp
 | Cline | ✅ | ✅ | ✅ | ✅ |
 | RooCode | ✅ | ✅ | ✅ | ✅ |
 | OpenCode | ✅ | ✅ | ✅ | ✅ |
+
+### Cloud Providers
+
+| Provider | Deploy | Status |
+|---|---|---|
+| Anthropic Managed Agents | ✅ | Available |
+| OpenAI | — | Planned |
+| Google | — | Planned |
 
 ---
 
