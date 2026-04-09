@@ -1,6 +1,6 @@
 {
   "name": "anpm-io",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "description": "anpm — the agent package manager",
   "main": "dist/index.js",
   "bin": {
@@ -19,17 +19,24 @@
     "prepublishOnly": "npm run build"
   },
   "keywords": [
-    "agent",
-    "skills",
-    "marketplace",
+    "ai-agents",
+    "package-manager",
     "cli",
-    "claude",
+    "claude-code",
+    "cursor",
+    "codex",
+    "gemini-cli",
     "llm",
-    "ai-agent",
-    "anpm-io",
+    "agent-registry",
+    "agent-marketplace",
+    "mcp",
+    "ai-coding",
+    "developer-tools",
+    "skills",
     "anpm",
-    "agent-npm",
-    "package-manager"
+    "managed-agents",
+    "anthropic",
+    "open-source"
   ],
   "license": "MIT",
   "repository": {
