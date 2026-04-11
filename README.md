@@ -2,6 +2,11 @@
   <img src="logo.png" alt="anpm" width="120">
 </p>
 
+<p align="center">
+  [English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [中文](README.zh-CN.md)
+</p>
+
+
 <h1 align="center">anpm</h1>
 
 <p align="center">
